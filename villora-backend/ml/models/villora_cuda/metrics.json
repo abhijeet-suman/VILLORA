@@ -1,0 +1,13 @@
+{
+  "device": "cuda (NVIDIA GeForce RTX 2050)",
+  "framework": "xgboost 3.2.0",
+  "group_cv_opt_iters": 346,
+  "demand_overall_test": {
+    "rmsle": 0.1163,
+    "mae": 23.92,
+    "wape_pct": 7.77,
+    "mape_nonzero_pct": 8.71
+  },
+  "flex_share_test_mae": 0.0163,
+  "brand_share_test_mae": 0.0218
+}

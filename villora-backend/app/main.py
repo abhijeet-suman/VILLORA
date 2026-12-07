@@ -13,6 +13,7 @@ from .auction import next_tier, unit_price
 from .routes_admin import router as admin_router
 from .routes_catalog import router as catalog_router
 from .routes_farmer import router as farmer_router
+from .routes_forecast import router as forecast_router
 from .routes_onboarding import router as onboarding_router
 from .routes_shg import router as shg_router
 from .routes_supplier import router as supplier_router
@@ -319,6 +320,7 @@ app.include_router(onboarding_router)
 app.include_router(catalog_router)
 app.include_router(supplier_router)
 app.include_router(farmer_router)
+app.include_router(forecast_router)
 app.include_router(shg_router)
 app.include_router(wallet_router)
 set_repository(MongoDemandRepository())

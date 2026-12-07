@@ -1,0 +1,91 @@
+{
+  "group_cv_opt_iters": 306,
+  "demand_overall_test": {
+    "rmsle": 0.1511,
+    "mae": 23.45,
+    "wape_pct": 7.62,
+    "mape_nonzero_pct": 10.17
+  },
+  "demand_by_product_group_test": {
+    "bathing-soap": {
+      "rmsle": 0.0645,
+      "mae": 6.73,
+      "wape_pct": 4.69,
+      "mape_nonzero_pct": 4.76
+    },
+    "cattle-feed": {
+      "rmsle": 0.2671,
+      "mae": 22.81,
+      "wape_pct": 21.88,
+      "mape_nonzero_pct": 17.9
+    },
+    "cooking-oil": {
+      "rmsle": 0.068,
+      "mae": 21.79,
+      "wape_pct": 5.15,
+      "mape_nonzero_pct": 5.54
+    },
+    "dap-fertiliser": {
+      "rmsle": 0.2484,
+      "mae": 2.6,
+      "wape_pct": 13.49,
+      "mape_nonzero_pct": 41.19
+    },
+    "iodised-salt": {
+      "rmsle": 0.0553,
+      "mae": 3.94,
+      "wape_pct": 4.16,
+      "mape_nonzero_pct": 4.36
+    },
+    "jaggery": {
+      "rmsle": 0.051,
+      "mae": 8.62,
+      "wape_pct": 4.28,
+      "mape_nonzero_pct": 4.38
+    },
+    "milk": {
+      "rmsle": 0.2083,
+      "mae": 36.22,
+      "wape_pct": 15.44,
+      "mape_nonzero_pct": 18.7
+    },
+    "ragi": {
+      "rmsle": 0.0985,
+      "mae": 47.71,
+      "wape_pct": 8.34,
+      "mape_nonzero_pct": 8.17
+    },
+    "sona-masoori-rice": {
+      "rmsle": 0.1028,
+      "mae": 73.78,
+      "wape_pct": 7.8,
+      "mape_nonzero_pct": 7.59
+    },
+    "sugar": {
+      "rmsle": 0.0561,
+      "mae": 15.2,
+      "wape_pct": 4.94,
+      "mape_nonzero_pct": 4.87
+    },
+    "tomatoes": {
+      "rmsle": 0.101,
+      "mae": 36.48,
+      "wape_pct": 7.99,
+      "mape_nonzero_pct": 7.84
+    },
+    "toor-dal": {
+      "rmsle": 0.069,
+      "mae": 26.02,
+      "wape_pct": 5.43,
+      "mape_nonzero_pct": 5.47
+    },
+    "urea-fertiliser": {
+      "rmsle": 0.2603,
+      "mae": 3.01,
+      "wape_pct": 15.4,
+      "mape_nonzero_pct": 45.91
+    }
+  },
+  "flex_share_test_mae": 0.017,
+  "brand_share_test_mae": 0.0224
+}

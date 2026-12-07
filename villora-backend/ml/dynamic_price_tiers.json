@@ -1,0 +1,136 @@
+{
+  "sunflower_oil": {
+    "display_name": "Sunflower Oil (Packed)",
+    "unit": "litre",
+    "pack_size": 12,
+    "retail_price_inr": 176.49,
+    "wholesale_price_inr": 130.24,
+    "spread_inr": 46.25,
+    "retail_as_of": "2026-10-15",
+    "wholesale_as_of": "2026-04-19",
+    "mandi_markets_used": [
+      "Bagalakot APMC",
+      "Bijapur APMC",
+      "Gadag APMC",
+      "Hirekerur APMC",
+      "Laxmeshwar APMC"
+    ],
+    "price_tiers": [
+      {
+        "from_qty": 0,
+        "to_qty": 59,
+        "unit_price": 174.49,
+        "savings_per_unit": 2.0,
+        "trigger_reason": "Starter pool (< 60 L; partial 12-unit pack)"
+      },
+      {
+        "from_qty": 60,
+        "to_qty": 155,
+        "unit_price": 169.73,
+        "savings_per_unit": 6.76,
+        "trigger_reason": "Carton/sack cliff (5x 12-unit packs; Piaggio Ape (500 kg) utilization)"
+      },
+      {
+        "from_qty": 156,
+        "to_qty": 311,
+        "unit_price": 155.58,
+        "savings_per_unit": 20.91,
+        "trigger_reason": "Bulk margin + Piaggio Ape (500 kg) payload sweet-spot (13x 12-unit packs)"
+      },
+      {
+        "from_qty": 312,
+        "to_qty": null,
+        "unit_price": 146.11,
+        "savings_per_unit": 30.38,
+        "trigger_reason": "Full truckload cliff (26x 12-unit packs; max wholesale spread)"
+      }
+    ]
+  },
+  "sona_masoori_rice": {
+    "display_name": "Sona Masoori Rice",
+    "unit": "kg",
+    "pack_size": 25,
+    "retail_price_inr": 62.11,
+    "wholesale_price_inr": 49.0,
+    "spread_inr": 13.11,
+    "retail_as_of": "2026-10-15",
+    "wholesale_as_of": "2026-04-16",
+    "mandi_markets_used": [
+      "Chintamani APMC",
+      "Malur APMC"
+    ],
+    "price_tiers": [
+      {
+        "from_qty": 0,
+        "to_qty": 74,
+        "unit_price": 60.11,
+        "savings_per_unit": 2.0,
+        "trigger_reason": "Starter pool (< 75 kg; partial 25-unit pack)"
+      },
+      {
+        "from_qty": 75,
+        "to_qty": 199,
+        "unit_price": 58.11,
+        "savings_per_unit": 4.0,
+        "trigger_reason": "Carton/sack cliff (3x 25-unit packs; Piaggio Ape (500 kg) utilization)"
+      },
+      {
+        "from_qty": 200,
+        "to_qty": 324,
+        "unit_price": 56.11,
+        "savings_per_unit": 6.0,
+        "trigger_reason": "Bulk margin + Piaggio Ape (500 kg) payload sweet-spot (8x 25-unit packs)"
+      },
+      {
+        "from_qty": 325,
+        "to_qty": null,
+        "unit_price": 54.11,
+        "savings_per_unit": 8.0,
+        "trigger_reason": "Full truckload cliff (13x 25-unit packs; max wholesale spread)"
+      }
+    ]
+  },
+  "ragi": {
+    "display_name": "Ragi (Finger Millet)",
+    "unit": "kg",
+    "pack_size": 50,
+    "retail_price_inr": 51.65,
+    "wholesale_price_inr": 36.96,
+    "spread_inr": 14.69,
+    "retail_as_of": "2026-10-15",
+    "wholesale_as_of": "2026-03-30",
+    "mandi_markets_used": [
+      "Bangarpet APMC"
+    ],
+    "price_tiers": [
+      {
+        "from_qty": 0,
+        "to_qty": 99,
+        "unit_price": 49.65,
+        "savings_per_unit": 2.0,
+        "trigger_reason": "Starter pool (< 100 kg; partial 50-unit pack)"
+      },
+      {
+        "from_qty": 100,
+        "to_qty": 199,
+        "unit_price": 47.65,
+        "savings_per_unit": 4.0,
+        "trigger_reason": "Carton/sack cliff (2x 50-unit packs; Piaggio Ape (500 kg) utilization)"
+      },
+      {
+        "from_qty": 200,
+        "to_qty": 349,
+        "unit_price": 45.65,
+        "savings_per_unit": 6.0,
+        "trigger_reason": "Bulk margin + Piaggio Ape (500 kg) payload sweet-spot (4x 50-unit packs)"
+      },
+      {
+        "from_qty": 350,
+        "to_qty": null,
+        "unit_price": 43.45,
+        "savings_per_unit": 8.2,
+        "trigger_reason": "Full truckload cliff (7x 50-unit packs; max wholesale spread)"
+      }
+    ]
+  }
+}
