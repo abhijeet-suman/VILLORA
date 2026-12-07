@@ -60,6 +60,7 @@ import {
   type SupplierSettlementsResponse,
 } from '../lib/supplierApi';
 import { SupplierPoolsTab } from '../components/supplier/SupplierPoolsTab';
+import { SupplierForecastTab } from '../components/supplier/SupplierForecastTab';
 import { BrandLogo } from '../components/BrandLogo';
 import { HalliSantheLoader } from '../components/HalliSantheLoader';
 import { useRealtime } from '../hooks/useRealtime';
@@ -72,7 +73,7 @@ interface SupplierDashboardPageProps {
   onNavigate: (to: string) => void;
 }
 
-type TabKey = 'overview' | 'pools' | 'catalogue' | 'orders' | 'deliveries' | 'settlements' | 'history';
+type TabKey = 'overview' | 'pools' | 'forecast' | 'catalogue' | 'orders' | 'deliveries' | 'settlements' | 'history';
 
 interface BabajiChatMsg {
   id: number;
@@ -519,6 +520,7 @@ export function SupplierDashboardPage({ lang, onLangChange, onNavigate }: Suppli
         items: [
           { key: 'overview', label: 'Overview', icon: LayoutDashboard },
           { key: 'pools', label: 'Village Pools', icon: Layers, badge: supplierPools.length },
+          { key: 'forecast', label: 'Demand Forecast', icon: Sparkles },
           { key: 'catalogue', label: 'My Catalogue', icon: Package, badge: metrics?.total_products ?? products.length },
           { key: 'orders', label: 'Incoming Orders', icon: ClipboardList, badge: incomingOrders.length },
           { key: 'deliveries', label: 'Active Deliveries', icon: Truck, badge: deliveries.length },
@@ -970,6 +972,13 @@ export function SupplierDashboardPage({ lang, onLangChange, onNavigate }: Suppli
                 onNotice={setNotice}
                 onError={setError}
               />
+            </section>
+          )}
+
+          {/* B2. ML DEMAND FORECAST */}
+          {tab === 'forecast' && (
+            <section className="sp-card">
+              <SupplierForecastTab />
             </section>
           )}
 

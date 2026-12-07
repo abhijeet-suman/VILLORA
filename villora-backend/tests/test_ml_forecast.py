@@ -37,6 +37,29 @@ class TestMLForecastAndDynamicTiers(unittest.TestCase):
             ml_forecast.get_dynamic_tiers("non-existent-item")
         self.assertEqual(ctx.exception.status_code, 404)
 
+    def test_ml_tier_fallback_anchored_to_base_price(self):
+        tiers = ml_forecast.resolve_dynamic_tiers_for_product(
+            name="Cooking oil (sunflower)",
+            category="Cooking oil",
+            base_price=160.0,
+        )
+        self.assertIsNotNone(tiers)
+        self.assertEqual(len(tiers), 4)
+        self.assertEqual(tiers[0]["from_qty"], 0)
+        self.assertEqual(tiers[0]["price"], 160.0)
+        # Subsequent tiers strictly decrease
+        for i in range(1, len(tiers)):
+            self.assertLess(tiers[i]["price"], tiers[i - 1]["price"])
+
+        # Non-ML product returns None so caller falls back to flat base_price
+        self.assertIsNone(
+            ml_forecast.resolve_dynamic_tiers_for_product(
+                name="Amul Milk",
+                category="Milk and dairy",
+                base_price=50.0,
+            )
+        )
+
     def test_cold_start_forecast_known_test_village(self):
         res = ml_forecast.forecast_village(None, "v_09", year_month="2026-11")
         self.assertEqual(res["village_id"], "v_09")

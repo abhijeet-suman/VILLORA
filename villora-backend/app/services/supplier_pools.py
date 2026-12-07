@@ -300,9 +300,38 @@ def create_supplier_pool_offering(
     exp_deliv_hours = int(payload.get("expected_delivery_hours") or 24)
     instructions = (payload.get("instructions") or "").strip() or None
 
-    tiers, max_tier_price = _convert_supplier_tiers(sp.get("pricing_tiers") or [])
+    payload_tiers = payload.get("pricing_tiers") or []
+    sp_tiers = sp.get("pricing_tiers") or []
+    if payload_tiers:
+        tiers, max_tier_price = _convert_supplier_tiers(payload_tiers)
+    elif len(sp_tiers) > 1:
+        tiers, max_tier_price = _convert_supplier_tiers(sp_tiers)
+    else:
+        from . import ml_forecast
+        master_doc = d.products.find_one({"_id": master_pid}) if master_pid is not None else None
+        master_pg = str(master_doc.get("product_group") or "") if master_doc else ""
+        base_p = payload.get("base_price")
+        if base_p is None and sp_tiers:
+            base_p = float(sp_tiers[0].get("price_per_unit") or 0) or None
+        ml_tiers = ml_forecast.resolve_dynamic_tiers_for_product(
+            name=sp.get("name", ""),
+            category=sp.get("category", ""),
+            product_group=master_pg,
+            base_price=float(base_p) if base_p is not None else None,
+        )
+        if ml_tiers:
+            tiers = ml_tiers
+            max_tier_price = max(float(t["price"]) for t in tiers)
+        elif sp_tiers:
+            tiers, max_tier_price = _convert_supplier_tiers(sp_tiers)
+        elif base_p is not None and float(base_p) > 0:
+            max_tier_price = float(base_p)
+            tiers = [{"from_qty": 0, "to_qty": None, "price": max_tier_price}]
+        else:
+            tiers, max_tier_price = [], 0.0
+
     if not tiers or max_tier_price <= 0:
-        raise HTTPException(422, "Supplier product must have valid pricing tiers")
+        raise HTTPException(422, "Supplier product must have valid pricing tiers or base_price")
 
     # Create common parent offering (also acts as aggregation_group_id for future cross-village demand aggregation)
     offering_id = _next_int_id(d, "pool_offerings")

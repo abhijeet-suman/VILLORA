@@ -57,7 +57,8 @@ class SupplierProductIn(BaseModel):
     delivery_fee: float = Field(default=0.0, ge=0)
     serviceable_clusters: list[Any] = Field(default_factory=list)
     serviceable_villages: list[str] = Field(default_factory=list)
-    pricing_tiers: list[PriceTierIn] = Field(..., min_length=1)
+    pricing_tiers: list[PriceTierIn] = Field(default_factory=list)
+    base_price: Optional[float] = Field(default=None, gt=0)
     is_active: bool = Field(default=True)
     out_of_stock: bool = Field(default=False)
 
@@ -106,6 +107,8 @@ class CreateSupplierPoolIn(BaseModel):
     opens_at: Optional[str] = None
     closes_at: Optional[str] = None
     instructions: Optional[str] = Field(default=None, max_length=1000)
+    pricing_tiers: Optional[list[PriceTierIn]] = None
+    base_price: Optional[float] = Field(default=None, gt=0)
 
 
 class ConfirmPoolIn(BaseModel):

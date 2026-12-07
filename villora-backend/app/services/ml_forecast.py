@@ -69,6 +69,77 @@ def get_dynamic_tiers_for_pool(product_group: str) -> Optional[list[dict[str, An
     ]
 
 
+def _infer_tier_key(name: str = "", category: str = "", product_group: str = "") -> Optional[str]:
+    pg = (product_group or "").strip().lower()
+    if pg in PRODUCT_GROUP_TO_TIER_KEY:
+        return PRODUCT_GROUP_TO_TIER_KEY[pg]
+    text = f"{name} {category}".lower()
+    if "sunflower" in text or "cooking oil" in text:
+        return "sunflower_oil"
+    if "sona masoori" in text or ("rice" in text and "grain" in text or "sona" in text or "rice" in name.lower()):
+        return "sona_masoori_rice"
+    if "ragi" in text or "finger millet" in text:
+        return "ragi"
+    return None
+
+
+def resolve_dynamic_tiers_for_product(
+    *,
+    name: str = "",
+    category: str = "",
+    product_group: str = "",
+    base_price: Optional[float] = None,
+) -> Optional[list[dict[str, Any]]]:
+    """Build ML logistics-cliff pool tiers, anchored to supplier base_price if provided."""
+    raw = _load_dynamic_tiers_raw()
+    key = _infer_tier_key(name=name, category=category, product_group=product_group)
+    if not key or key not in raw:
+        return None
+    raw_tiers = raw[key].get("price_tiers", [])
+    if not raw_tiers:
+        return None
+
+    ml_t0 = float(raw_tiers[0]["unit_price"])
+    anchor = float(base_price) if (base_price is not None and base_price > 0) else ml_t0
+    out: list[dict[str, Any]] = []
+    for idx, t in enumerate(raw_tiers):
+        if idx == 0:
+            price = round(anchor, 2)
+        else:
+            ratio = float(t["unit_price"]) / max(ml_t0, 1e-6)
+            price = round(min(anchor - 0.5 * idx, anchor * ratio), 2)
+            price = max(1.0, price)
+        out.append({
+            "from_qty": t["from_qty"],
+            "to_qty": t.get("to_qty"),
+            "price": price,
+        })
+    return out
+
+
+def build_supplier_tiers_from_ml(
+    *,
+    name: str = "",
+    category: str = "",
+    product_group: str = "",
+    base_price: Optional[float] = None,
+) -> Optional[list[dict[str, Any]]]:
+    """Return SupplierPriceTier-compatible dicts [{'min_qty', 'max_qty', 'price_per_unit'}]."""
+    pool_tiers = resolve_dynamic_tiers_for_product(
+        name=name, category=category, product_group=product_group, base_price=base_price
+    )
+    if not pool_tiers:
+        return None
+    return [
+        {
+            "min_qty": 1 if float(t["from_qty"]) <= 0 else float(t["from_qty"]),
+            "max_qty": float(t["to_qty"]) if t.get("to_qty") is not None else None,
+            "price_per_unit": float(t["price"]),
+        }
+        for t in pool_tiers
+    ]
+
+
 @lru_cache(maxsize=1)
 def _load_ml_bundle() -> dict[str, Any]:
     """Lazily load LightGBM boosters, feature schema, and reference datasets."""

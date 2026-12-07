@@ -401,6 +401,55 @@ export interface CreateSupplierPoolInput {
   max_extension_count?: number;
   expected_delivery_hours?: number;
   instructions?: string;
+  pricing_tiers?: SupplierPriceTier[];
+  base_price?: number;
+}
+
+export interface ForecastBrandSplit {
+  catalogue_id: string;
+  brand: string;
+  brand_tier: string;
+  pred_brand_share: number;
+  pred_brand_qty: number;
+  co_load_piggyback: boolean;
+}
+
+export interface ForecastDynamicTierStatus {
+  current_unit_price: number | null;
+  next_tier_qty: number | null;
+  next_tier_price: number | null;
+  remaining_to_next_tier: number | null;
+  can_bridge_with_flex: boolean;
+  tiers: Array<{ from_qty: number; to_qty?: number | null; price: number }>;
+}
+
+export interface ForecastProductItem {
+  product_group: string;
+  unit: string;
+  pool_cadence: string;
+  pool_window_days: number;
+  pre_order_lead_days: number;
+  pred_active_prob: number;
+  pred_qty: number;
+  pred_flex_share: number;
+  pred_flex_qty: number;
+  dynamic_tier_status?: ForecastDynamicTierStatus | null;
+  brands: ForecastBrandSplit[];
+}
+
+export interface VillageForecastResponse {
+  village_id: string;
+  village_name: string;
+  village_type: string;
+  verified_households: number;
+  year_month: string;
+  model: string;
+  forecasts: ForecastProductItem[];
+}
+
+export async function fetchVillageForecast(villageId: string, yearMonth?: string) {
+  const qs = yearMonth ? `?year_month=${encodeURIComponent(yearMonth)}` : '';
+  return api<VillageForecastResponse>(`/api/forecast/${encodeURIComponent(villageId)}${qs}`);
 }
 
 export interface SupplierCancellation {

@@ -338,9 +338,20 @@ def create_supplier_product(
         raise HTTPException(403, "Categorised farmers can only post farm produce via the Farmer Portal.")
     unit = _normalize_unit(payload["unit"])
     tiers_in = payload.get("pricing_tiers") or []
-    if not tiers_in:
-        raise HTTPException(422, "At least one quantity pricing tier is required")
-    tiers = [SupplierPriceTier(**t).model_dump() for t in tiers_in]
+    if tiers_in:
+        tiers = [SupplierPriceTier(**t).model_dump() for t in tiers_in]
+    elif payload.get("base_price") is not None:
+        from . import ml_forecast
+        bp = float(payload["base_price"])
+        ml_tiers = ml_forecast.build_supplier_tiers_from_ml(
+            name=payload.get("name", ""),
+            category=payload.get("category") or "",
+            base_price=bp,
+        )
+        tiers_raw = ml_tiers if ml_tiers else [{"min_qty": 1, "max_qty": None, "price_per_unit": bp}]
+        tiers = [SupplierPriceTier(**t).model_dump() for t in tiers_raw]
+    else:
+        raise HTTPException(422, "At least one quantity pricing tier or base_price is required")
     base_price = max(t["price_per_unit"] for t in tiers)
 
     clusters = [auth.parse_entity_id(c) for c in (payload.get("serviceable_clusters") or sup.get("serviceable_clusters") or [1])]
